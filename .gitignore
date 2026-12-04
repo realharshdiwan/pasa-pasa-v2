@@ -8,3 +8,8 @@ coverage/
 !.env.example
 .aistudio/
 .playwright-cli/
+
+# Foundry generated artifacts (contain absolute local paths)
+contracts/out/
+contracts/cache/
+contracts/broadcast/
