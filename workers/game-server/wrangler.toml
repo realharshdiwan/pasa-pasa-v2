@@ -1,0 +1,17 @@
+name = "pasa-game-server"
+main = "src/index.ts"
+compatibility_date = "2025-02-01"
+compatibility_flags = ["nodejs_compat"]
+
+[durable_objects]
+bindings = [
+  { name = "GAME_ROOM", class_name = "GameRoomDO" },
+  { name = "MATCHMAKER", class_name = "MatchmakerDO" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GameRoomDO", "MatchmakerDO"]
+
+[vars]
+ENVIRONMENT = "production"

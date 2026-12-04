@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Classical Indian Nauka (War-Boat) silhouette -->
+  <path d="M50 16 L50 58" stroke="#181410" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M52 19 C68 25 74 42 52 52 Z" fill="#181410"/>
+  <path d="M48 26 C35 32 31 44 48 51 Z" fill="#181410" opacity="0.82"/>
+  <path d="M14 58 C24 76 76 76 86 58 L78 58 L72 62 L28 62 L22 58 Z" fill="#181410"/>
+  <path d="M22 76 Q36 82 50 76 Q64 82 78 76" stroke="#181410" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

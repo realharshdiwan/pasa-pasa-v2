@@ -1,0 +1,8 @@
+{
+  "name": "Pasa — Competitive Chaturaji Platform",
+  "description": "Competitive 4-player Chaturaji strategy platform with dual Classic Pashaka Dice and Sabha Diceless engines, oblong Konva.js stick die, Pasa Atelier cosmetics, and Base escrow tournaments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
