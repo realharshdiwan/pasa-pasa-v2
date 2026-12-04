@@ -13,3 +13,7 @@ coverage/
 contracts/out/
 contracts/cache/
 contracts/broadcast/
+
+# Blender/Python cache
+__pycache__/
+*.pyc

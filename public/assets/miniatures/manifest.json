@@ -1,0 +1,1680 @@
+{
+  "armies": [
+    {
+      "id": "red",
+      "label": "Red Army",
+      "primary": "#E04842"
+    },
+    {
+      "id": "blue",
+      "label": "Blue Army",
+      "primary": "#2F86EB"
+    },
+    {
+      "id": "yellow",
+      "label": "Yellow Army",
+      "primary": "#EBB528"
+    },
+    {
+      "id": "green",
+      "label": "Green Army",
+      "primary": "#2EB374"
+    }
+  ],
+  "atlas": {
+    "cellSize": 320,
+    "columns": 5,
+    "height": 320,
+    "rows": 1,
+    "width": 1600
+  },
+  "atlases": [
+    {
+      "army": "red",
+      "bytes": 520254,
+      "cells": [
+        {
+          "content": {
+            "height": 277,
+            "width": 208,
+            "x": 56,
+            "y": 27
+          },
+          "coverage": 0.3485,
+          "index": 0,
+          "piece": "raja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 269,
+            "width": 225,
+            "x": 56,
+            "y": 35
+          },
+          "coverage": 0.3717,
+          "index": 1,
+          "piece": "gaja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 320,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 286,
+            "width": 217,
+            "x": 53,
+            "y": 17
+          },
+          "coverage": 0.3741,
+          "index": 2,
+          "piece": "ashva",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 640,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 245,
+            "width": 223,
+            "x": 51,
+            "y": 59
+          },
+          "coverage": 0.3451,
+          "index": 3,
+          "piece": "nauka",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 960,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 218,
+            "width": 194,
+            "x": 63,
+            "y": 83
+          },
+          "coverage": 0.2414,
+          "index": 4,
+          "piece": "padati",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 1280,
+            "y": 0
+          }
+        }
+      ],
+      "decodedBytes": 2048000,
+      "file": "pasa_miniatures_traditional_carved_red.png",
+      "finish": "traditional_carved",
+      "gpuBytesWithMipmaps": 2730666,
+      "height": 320,
+      "id": "traditional_carved__red",
+      "sha256": "6f9274c2ec0769cd99d78a6b30e50e8fa4aa4e1653016cfebb19015a7cd594b4",
+      "url": "/assets/miniatures/pasa_miniatures_traditional_carved_red.png",
+      "width": 1600
+    },
+    {
+      "army": "blue",
+      "bytes": 537893,
+      "cells": [
+        {
+          "content": {
+            "height": 277,
+            "width": 208,
+            "x": 56,
+            "y": 27
+          },
+          "coverage": 0.3485,
+          "index": 0,
+          "piece": "raja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 269,
+            "width": 225,
+            "x": 56,
+            "y": 35
+          },
+          "coverage": 0.3717,
+          "index": 1,
+          "piece": "gaja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 320,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 286,
+            "width": 217,
+            "x": 53,
+            "y": 17
+          },
+          "coverage": 0.3741,
+          "index": 2,
+          "piece": "ashva",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 640,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 245,
+            "width": 223,
+            "x": 51,
+            "y": 59
+          },
+          "coverage": 0.3451,
+          "index": 3,
+          "piece": "nauka",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 960,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 218,
+            "width": 194,
+            "x": 63,
+            "y": 83
+          },
+          "coverage": 0.2414,
+          "index": 4,
+          "piece": "padati",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 1280,
+            "y": 0
+          }
+        }
+      ],
+      "decodedBytes": 2048000,
+      "file": "pasa_miniatures_traditional_carved_blue.png",
+      "finish": "traditional_carved",
+      "gpuBytesWithMipmaps": 2730666,
+      "height": 320,
+      "id": "traditional_carved__blue",
+      "sha256": "e349e75a2a61d605c78bbcb01f9e9d4134eba6c3b19aabb5dbff861069e04f9d",
+      "url": "/assets/miniatures/pasa_miniatures_traditional_carved_blue.png",
+      "width": 1600
+    },
+    {
+      "army": "yellow",
+      "bytes": 527415,
+      "cells": [
+        {
+          "content": {
+            "height": 277,
+            "width": 208,
+            "x": 56,
+            "y": 27
+          },
+          "coverage": 0.3485,
+          "index": 0,
+          "piece": "raja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 269,
+            "width": 225,
+            "x": 56,
+            "y": 35
+          },
+          "coverage": 0.3717,
+          "index": 1,
+          "piece": "gaja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 320,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 286,
+            "width": 217,
+            "x": 53,
+            "y": 17
+          },
+          "coverage": 0.3741,
+          "index": 2,
+          "piece": "ashva",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 640,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 245,
+            "width": 223,
+            "x": 51,
+            "y": 59
+          },
+          "coverage": 0.3451,
+          "index": 3,
+          "piece": "nauka",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 960,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 218,
+            "width": 194,
+            "x": 63,
+            "y": 83
+          },
+          "coverage": 0.2414,
+          "index": 4,
+          "piece": "padati",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 1280,
+            "y": 0
+          }
+        }
+      ],
+      "decodedBytes": 2048000,
+      "file": "pasa_miniatures_traditional_carved_yellow.png",
+      "finish": "traditional_carved",
+      "gpuBytesWithMipmaps": 2730666,
+      "height": 320,
+      "id": "traditional_carved__yellow",
+      "sha256": "cb6579ff182b3b1d22ac3f4b1021ad2c8edc5d507a1c27986d0b8fc95fc52bfa",
+      "url": "/assets/miniatures/pasa_miniatures_traditional_carved_yellow.png",
+      "width": 1600
+    },
+    {
+      "army": "green",
+      "bytes": 522412,
+      "cells": [
+        {
+          "content": {
+            "height": 277,
+            "width": 208,
+            "x": 56,
+            "y": 27
+          },
+          "coverage": 0.3485,
+          "index": 0,
+          "piece": "raja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 269,
+            "width": 225,
+            "x": 56,
+            "y": 35
+          },
+          "coverage": 0.3717,
+          "index": 1,
+          "piece": "gaja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 320,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 286,
+            "width": 217,
+            "x": 53,
+            "y": 17
+          },
+          "coverage": 0.3741,
+          "index": 2,
+          "piece": "ashva",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 640,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 245,
+            "width": 223,
+            "x": 51,
+            "y": 59
+          },
+          "coverage": 0.3451,
+          "index": 3,
+          "piece": "nauka",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 960,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 218,
+            "width": 194,
+            "x": 63,
+            "y": 83
+          },
+          "coverage": 0.2414,
+          "index": 4,
+          "piece": "padati",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 1280,
+            "y": 0
+          }
+        }
+      ],
+      "decodedBytes": 2048000,
+      "file": "pasa_miniatures_traditional_carved_green.png",
+      "finish": "traditional_carved",
+      "gpuBytesWithMipmaps": 2730666,
+      "height": 320,
+      "id": "traditional_carved__green",
+      "sha256": "d9d67cad94f9f2e91fbb5a8a7b1408d90009c7dda874e26703cc1f05a97ce97c",
+      "url": "/assets/miniatures/pasa_miniatures_traditional_carved_green.png",
+      "width": 1600
+    },
+    {
+      "army": "red",
+      "bytes": 488635,
+      "cells": [
+        {
+          "content": {
+            "height": 277,
+            "width": 208,
+            "x": 56,
+            "y": 27
+          },
+          "coverage": 0.3485,
+          "index": 0,
+          "piece": "raja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 269,
+            "width": 225,
+            "x": 56,
+            "y": 35
+          },
+          "coverage": 0.3717,
+          "index": 1,
+          "piece": "gaja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 320,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 286,
+            "width": 217,
+            "x": 53,
+            "y": 17
+          },
+          "coverage": 0.3741,
+          "index": 2,
+          "piece": "ashva",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 640,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 245,
+            "width": 223,
+            "x": 51,
+            "y": 59
+          },
+          "coverage": 0.3451,
+          "index": 3,
+          "piece": "nauka",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 960,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 218,
+            "width": 194,
+            "x": 63,
+            "y": 83
+          },
+          "coverage": 0.2414,
+          "index": 4,
+          "piece": "padati",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 1280,
+            "y": 0
+          }
+        }
+      ],
+      "decodedBytes": 2048000,
+      "file": "pasa_miniatures_gilded_royal_red.png",
+      "finish": "gilded_royal",
+      "gpuBytesWithMipmaps": 2730666,
+      "height": 320,
+      "id": "gilded_royal__red",
+      "sha256": "b1fbacda46f54e9b3c8637e9259029e592628da57b6296008a3923f5cee1eadd",
+      "url": "/assets/miniatures/pasa_miniatures_gilded_royal_red.png",
+      "width": 1600
+    },
+    {
+      "army": "blue",
+      "bytes": 491177,
+      "cells": [
+        {
+          "content": {
+            "height": 277,
+            "width": 208,
+            "x": 56,
+            "y": 27
+          },
+          "coverage": 0.3485,
+          "index": 0,
+          "piece": "raja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 269,
+            "width": 225,
+            "x": 56,
+            "y": 35
+          },
+          "coverage": 0.3717,
+          "index": 1,
+          "piece": "gaja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 320,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 286,
+            "width": 217,
+            "x": 53,
+            "y": 17
+          },
+          "coverage": 0.3741,
+          "index": 2,
+          "piece": "ashva",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 640,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 245,
+            "width": 223,
+            "x": 51,
+            "y": 59
+          },
+          "coverage": 0.3451,
+          "index": 3,
+          "piece": "nauka",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 960,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 218,
+            "width": 194,
+            "x": 63,
+            "y": 83
+          },
+          "coverage": 0.2414,
+          "index": 4,
+          "piece": "padati",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 1280,
+            "y": 0
+          }
+        }
+      ],
+      "decodedBytes": 2048000,
+      "file": "pasa_miniatures_gilded_royal_blue.png",
+      "finish": "gilded_royal",
+      "gpuBytesWithMipmaps": 2730666,
+      "height": 320,
+      "id": "gilded_royal__blue",
+      "sha256": "6d680ceef9d5656fa9a249c0c802521dcafb39758a52d02b28a504df7d08f356",
+      "url": "/assets/miniatures/pasa_miniatures_gilded_royal_blue.png",
+      "width": 1600
+    },
+    {
+      "army": "yellow",
+      "bytes": 486507,
+      "cells": [
+        {
+          "content": {
+            "height": 277,
+            "width": 208,
+            "x": 56,
+            "y": 27
+          },
+          "coverage": 0.3485,
+          "index": 0,
+          "piece": "raja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 269,
+            "width": 225,
+            "x": 56,
+            "y": 35
+          },
+          "coverage": 0.3717,
+          "index": 1,
+          "piece": "gaja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 320,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 286,
+            "width": 217,
+            "x": 53,
+            "y": 17
+          },
+          "coverage": 0.3741,
+          "index": 2,
+          "piece": "ashva",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 640,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 245,
+            "width": 223,
+            "x": 51,
+            "y": 59
+          },
+          "coverage": 0.3451,
+          "index": 3,
+          "piece": "nauka",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 960,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 218,
+            "width": 194,
+            "x": 63,
+            "y": 83
+          },
+          "coverage": 0.2414,
+          "index": 4,
+          "piece": "padati",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 1280,
+            "y": 0
+          }
+        }
+      ],
+      "decodedBytes": 2048000,
+      "file": "pasa_miniatures_gilded_royal_yellow.png",
+      "finish": "gilded_royal",
+      "gpuBytesWithMipmaps": 2730666,
+      "height": 320,
+      "id": "gilded_royal__yellow",
+      "sha256": "a15cf918f7a0e8e2461ac00785961de9609509d32cf9893079b07cf0aa6846fd",
+      "url": "/assets/miniatures/pasa_miniatures_gilded_royal_yellow.png",
+      "width": 1600
+    },
+    {
+      "army": "green",
+      "bytes": 488910,
+      "cells": [
+        {
+          "content": {
+            "height": 277,
+            "width": 208,
+            "x": 56,
+            "y": 27
+          },
+          "coverage": 0.3485,
+          "index": 0,
+          "piece": "raja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 269,
+            "width": 225,
+            "x": 56,
+            "y": 35
+          },
+          "coverage": 0.3717,
+          "index": 1,
+          "piece": "gaja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 320,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 286,
+            "width": 217,
+            "x": 53,
+            "y": 17
+          },
+          "coverage": 0.3741,
+          "index": 2,
+          "piece": "ashva",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 640,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 245,
+            "width": 223,
+            "x": 51,
+            "y": 59
+          },
+          "coverage": 0.3451,
+          "index": 3,
+          "piece": "nauka",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 960,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 218,
+            "width": 194,
+            "x": 63,
+            "y": 83
+          },
+          "coverage": 0.2414,
+          "index": 4,
+          "piece": "padati",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 1280,
+            "y": 0
+          }
+        }
+      ],
+      "decodedBytes": 2048000,
+      "file": "pasa_miniatures_gilded_royal_green.png",
+      "finish": "gilded_royal",
+      "gpuBytesWithMipmaps": 2730666,
+      "height": 320,
+      "id": "gilded_royal__green",
+      "sha256": "7b9e85b316403858c3917416d7e7b9c4d002bfbef1a4124e276788d8c7b4081c",
+      "url": "/assets/miniatures/pasa_miniatures_gilded_royal_green.png",
+      "width": 1600
+    },
+    {
+      "army": "red",
+      "bytes": 499359,
+      "cells": [
+        {
+          "content": {
+            "height": 277,
+            "width": 208,
+            "x": 56,
+            "y": 27
+          },
+          "coverage": 0.3485,
+          "index": 0,
+          "piece": "raja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 269,
+            "width": 225,
+            "x": 56,
+            "y": 35
+          },
+          "coverage": 0.3717,
+          "index": 1,
+          "piece": "gaja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 320,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 286,
+            "width": 217,
+            "x": 53,
+            "y": 17
+          },
+          "coverage": 0.3741,
+          "index": 2,
+          "piece": "ashva",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 640,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 245,
+            "width": 223,
+            "x": 51,
+            "y": 59
+          },
+          "coverage": 0.3451,
+          "index": 3,
+          "piece": "nauka",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 960,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 218,
+            "width": 194,
+            "x": 63,
+            "y": 83
+          },
+          "coverage": 0.2414,
+          "index": 4,
+          "piece": "padati",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 1280,
+            "y": 0
+          }
+        }
+      ],
+      "decodedBytes": 2048000,
+      "file": "pasa_miniatures_ganga_terracotta_red.png",
+      "finish": "ganga_terracotta",
+      "gpuBytesWithMipmaps": 2730666,
+      "height": 320,
+      "id": "ganga_terracotta__red",
+      "sha256": "c2b841b8502c94f4372c3573e0f64b49cb44ec95b6047d1be089c9d7d5ee2a79",
+      "url": "/assets/miniatures/pasa_miniatures_ganga_terracotta_red.png",
+      "width": 1600
+    },
+    {
+      "army": "blue",
+      "bytes": 502210,
+      "cells": [
+        {
+          "content": {
+            "height": 277,
+            "width": 208,
+            "x": 56,
+            "y": 27
+          },
+          "coverage": 0.3485,
+          "index": 0,
+          "piece": "raja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 269,
+            "width": 225,
+            "x": 56,
+            "y": 35
+          },
+          "coverage": 0.3717,
+          "index": 1,
+          "piece": "gaja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 320,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 286,
+            "width": 217,
+            "x": 53,
+            "y": 17
+          },
+          "coverage": 0.3741,
+          "index": 2,
+          "piece": "ashva",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 640,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 245,
+            "width": 223,
+            "x": 51,
+            "y": 59
+          },
+          "coverage": 0.3451,
+          "index": 3,
+          "piece": "nauka",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 960,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 218,
+            "width": 194,
+            "x": 63,
+            "y": 83
+          },
+          "coverage": 0.2414,
+          "index": 4,
+          "piece": "padati",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 1280,
+            "y": 0
+          }
+        }
+      ],
+      "decodedBytes": 2048000,
+      "file": "pasa_miniatures_ganga_terracotta_blue.png",
+      "finish": "ganga_terracotta",
+      "gpuBytesWithMipmaps": 2730666,
+      "height": 320,
+      "id": "ganga_terracotta__blue",
+      "sha256": "093f8781d14273ff80fdb6ea4988f94985a1b5af63b70795eea58bec45bdf6ea",
+      "url": "/assets/miniatures/pasa_miniatures_ganga_terracotta_blue.png",
+      "width": 1600
+    },
+    {
+      "army": "yellow",
+      "bytes": 501109,
+      "cells": [
+        {
+          "content": {
+            "height": 277,
+            "width": 208,
+            "x": 56,
+            "y": 27
+          },
+          "coverage": 0.3485,
+          "index": 0,
+          "piece": "raja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 269,
+            "width": 225,
+            "x": 56,
+            "y": 35
+          },
+          "coverage": 0.3717,
+          "index": 1,
+          "piece": "gaja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 320,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 286,
+            "width": 217,
+            "x": 53,
+            "y": 17
+          },
+          "coverage": 0.3741,
+          "index": 2,
+          "piece": "ashva",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 640,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 245,
+            "width": 223,
+            "x": 51,
+            "y": 59
+          },
+          "coverage": 0.3451,
+          "index": 3,
+          "piece": "nauka",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 960,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 218,
+            "width": 194,
+            "x": 63,
+            "y": 83
+          },
+          "coverage": 0.2414,
+          "index": 4,
+          "piece": "padati",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 1280,
+            "y": 0
+          }
+        }
+      ],
+      "decodedBytes": 2048000,
+      "file": "pasa_miniatures_ganga_terracotta_yellow.png",
+      "finish": "ganga_terracotta",
+      "gpuBytesWithMipmaps": 2730666,
+      "height": 320,
+      "id": "ganga_terracotta__yellow",
+      "sha256": "e357253028f90fc84981986d9e94a1424e534f0e38304ac5e385ee57de24de74",
+      "url": "/assets/miniatures/pasa_miniatures_ganga_terracotta_yellow.png",
+      "width": 1600
+    },
+    {
+      "army": "green",
+      "bytes": 490904,
+      "cells": [
+        {
+          "content": {
+            "height": 277,
+            "width": 208,
+            "x": 56,
+            "y": 27
+          },
+          "coverage": 0.3485,
+          "index": 0,
+          "piece": "raja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 269,
+            "width": 225,
+            "x": 56,
+            "y": 35
+          },
+          "coverage": 0.3717,
+          "index": 1,
+          "piece": "gaja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 320,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 286,
+            "width": 217,
+            "x": 53,
+            "y": 17
+          },
+          "coverage": 0.3741,
+          "index": 2,
+          "piece": "ashva",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 640,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 245,
+            "width": 223,
+            "x": 51,
+            "y": 59
+          },
+          "coverage": 0.3451,
+          "index": 3,
+          "piece": "nauka",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 960,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 218,
+            "width": 194,
+            "x": 63,
+            "y": 83
+          },
+          "coverage": 0.2414,
+          "index": 4,
+          "piece": "padati",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 1280,
+            "y": 0
+          }
+        }
+      ],
+      "decodedBytes": 2048000,
+      "file": "pasa_miniatures_ganga_terracotta_green.png",
+      "finish": "ganga_terracotta",
+      "gpuBytesWithMipmaps": 2730666,
+      "height": 320,
+      "id": "ganga_terracotta__green",
+      "sha256": "1a23d04a5e3ca767cdc778b19859353b28fed7405d7cd10d394f6f6263422dfe",
+      "url": "/assets/miniatures/pasa_miniatures_ganga_terracotta_green.png",
+      "width": 1600
+    },
+    {
+      "army": "red",
+      "bytes": 517550,
+      "cells": [
+        {
+          "content": {
+            "height": 277,
+            "width": 208,
+            "x": 56,
+            "y": 27
+          },
+          "coverage": 0.3485,
+          "index": 0,
+          "piece": "raja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 269,
+            "width": 225,
+            "x": 56,
+            "y": 35
+          },
+          "coverage": 0.3717,
+          "index": 1,
+          "piece": "gaja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 320,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 286,
+            "width": 217,
+            "x": 53,
+            "y": 17
+          },
+          "coverage": 0.3741,
+          "index": 2,
+          "piece": "ashva",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 640,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 245,
+            "width": 223,
+            "x": 51,
+            "y": 59
+          },
+          "coverage": 0.3451,
+          "index": 3,
+          "piece": "nauka",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 960,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 218,
+            "width": 194,
+            "x": 63,
+            "y": 83
+          },
+          "coverage": 0.2414,
+          "index": 4,
+          "piece": "padati",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 1280,
+            "y": 0
+          }
+        }
+      ],
+      "decodedBytes": 2048000,
+      "file": "pasa_miniatures_minimal_war_room_red.png",
+      "finish": "minimal_war_room",
+      "gpuBytesWithMipmaps": 2730666,
+      "height": 320,
+      "id": "minimal_war_room__red",
+      "sha256": "858cf095a1260a53de4a365fad8a23701a0aa558817f217c149d717a094cf408",
+      "url": "/assets/miniatures/pasa_miniatures_minimal_war_room_red.png",
+      "width": 1600
+    },
+    {
+      "army": "blue",
+      "bytes": 536220,
+      "cells": [
+        {
+          "content": {
+            "height": 277,
+            "width": 208,
+            "x": 56,
+            "y": 27
+          },
+          "coverage": 0.3485,
+          "index": 0,
+          "piece": "raja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 269,
+            "width": 225,
+            "x": 56,
+            "y": 35
+          },
+          "coverage": 0.3717,
+          "index": 1,
+          "piece": "gaja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 320,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 286,
+            "width": 217,
+            "x": 53,
+            "y": 17
+          },
+          "coverage": 0.3741,
+          "index": 2,
+          "piece": "ashva",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 640,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 245,
+            "width": 223,
+            "x": 51,
+            "y": 59
+          },
+          "coverage": 0.3451,
+          "index": 3,
+          "piece": "nauka",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 960,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 218,
+            "width": 194,
+            "x": 63,
+            "y": 83
+          },
+          "coverage": 0.2414,
+          "index": 4,
+          "piece": "padati",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 1280,
+            "y": 0
+          }
+        }
+      ],
+      "decodedBytes": 2048000,
+      "file": "pasa_miniatures_minimal_war_room_blue.png",
+      "finish": "minimal_war_room",
+      "gpuBytesWithMipmaps": 2730666,
+      "height": 320,
+      "id": "minimal_war_room__blue",
+      "sha256": "c3c8e8d066465707aba333e5544788c0317f874221740c28c265e68e102fc971",
+      "url": "/assets/miniatures/pasa_miniatures_minimal_war_room_blue.png",
+      "width": 1600
+    },
+    {
+      "army": "yellow",
+      "bytes": 535405,
+      "cells": [
+        {
+          "content": {
+            "height": 277,
+            "width": 208,
+            "x": 56,
+            "y": 27
+          },
+          "coverage": 0.3485,
+          "index": 0,
+          "piece": "raja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 269,
+            "width": 225,
+            "x": 56,
+            "y": 35
+          },
+          "coverage": 0.3717,
+          "index": 1,
+          "piece": "gaja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 320,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 286,
+            "width": 217,
+            "x": 53,
+            "y": 17
+          },
+          "coverage": 0.3741,
+          "index": 2,
+          "piece": "ashva",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 640,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 245,
+            "width": 223,
+            "x": 51,
+            "y": 59
+          },
+          "coverage": 0.3451,
+          "index": 3,
+          "piece": "nauka",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 960,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 218,
+            "width": 194,
+            "x": 63,
+            "y": 83
+          },
+          "coverage": 0.2414,
+          "index": 4,
+          "piece": "padati",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 1280,
+            "y": 0
+          }
+        }
+      ],
+      "decodedBytes": 2048000,
+      "file": "pasa_miniatures_minimal_war_room_yellow.png",
+      "finish": "minimal_war_room",
+      "gpuBytesWithMipmaps": 2730666,
+      "height": 320,
+      "id": "minimal_war_room__yellow",
+      "sha256": "ec47224ca1408f2c97e4a581405eeed1f6ef3a063875666274732fed8ea0ac93",
+      "url": "/assets/miniatures/pasa_miniatures_minimal_war_room_yellow.png",
+      "width": 1600
+    },
+    {
+      "army": "green",
+      "bytes": 520890,
+      "cells": [
+        {
+          "content": {
+            "height": 277,
+            "width": 208,
+            "x": 56,
+            "y": 27
+          },
+          "coverage": 0.3485,
+          "index": 0,
+          "piece": "raja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 269,
+            "width": 225,
+            "x": 56,
+            "y": 35
+          },
+          "coverage": 0.3717,
+          "index": 1,
+          "piece": "gaja",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 320,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 286,
+            "width": 217,
+            "x": 53,
+            "y": 17
+          },
+          "coverage": 0.3741,
+          "index": 2,
+          "piece": "ashva",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 640,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 245,
+            "width": 223,
+            "x": 51,
+            "y": 59
+          },
+          "coverage": 0.3451,
+          "index": 3,
+          "piece": "nauka",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 960,
+            "y": 0
+          }
+        },
+        {
+          "content": {
+            "height": 218,
+            "width": 194,
+            "x": 63,
+            "y": 83
+          },
+          "coverage": 0.2414,
+          "index": 4,
+          "piece": "padati",
+          "sprite": {
+            "height": 320,
+            "width": 320,
+            "x": 1280,
+            "y": 0
+          }
+        }
+      ],
+      "decodedBytes": 2048000,
+      "file": "pasa_miniatures_minimal_war_room_green.png",
+      "finish": "minimal_war_room",
+      "gpuBytesWithMipmaps": 2730666,
+      "height": 320,
+      "id": "minimal_war_room__green",
+      "sha256": "35a2bb9b62db5fcbc1bfbde78e77579bc77082442dc5aee1db71e53b7db62577",
+      "url": "/assets/miniatures/pasa_miniatures_minimal_war_room_green.png",
+      "width": 1600
+    }
+  ],
+  "budgets": {
+    "decodedBytesAllAtlases": 32768000,
+    "decodedBytesPerAtlas": 2048000,
+    "decodedBytesPerFinish": 8192000,
+    "gpuBytesAllAtlasesWithMipmaps": 43690666,
+    "gpuBytesPerAtlasWithMipmaps": 2730666,
+    "gpuBytesPerFinishWithMipmaps": 10922666,
+    "maxConcurrentAtlases": 4
+  },
+  "finishes": [
+    {
+      "id": "traditional_carved",
+      "label": "Carved Enamel"
+    },
+    {
+      "id": "gilded_royal",
+      "label": "Matte Obsidian & Gold-Leaf"
+    },
+    {
+      "id": "ganga_terracotta",
+      "label": "Sun-Baked Clay"
+    },
+    {
+      "id": "minimal_war_room",
+      "label": "War-Room Alloy"
+    }
+  ],
+  "generator": {
+    "colorDepth": 8,
+    "colorMode": "RGBA",
+    "device": "CPU",
+    "filmTransparent": true,
+    "manifest": "scripts/blender/generate_manifest.py",
+    "renderEngine": "CYCLES",
+    "samples": 64,
+    "script": "scripts/blender/build_miniatures.py",
+    "tool": "Blender"
+  },
+  "pieces": [
+    "raja",
+    "gaja",
+    "ashva",
+    "nauka",
+    "padati"
+  ],
+  "pipelineVersion": "pasa-blender-miniatures-v1",
+  "schemaVersion": 1
+}
