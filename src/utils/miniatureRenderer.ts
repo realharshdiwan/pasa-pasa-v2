@@ -1,16 +1,20 @@
 import type { PieceType, PlayerColor } from '@pasa/engine'
 import { getMasterMiniatureMesh, type MeshSurfaceGroup, type Vec3 } from './miniatureMesh'
+import {
+  miniatureAtlas,
+  sliceAtlasCellToCanvas,
+  type AtlasMemoryStats,
+  type ReadyAtlasSprite,
+} from './miniatureAtlas'
 import { SEAT_PIGMENTS, PIECE_PALETTE } from './pieceArt'
 import type { PieceSetId } from './cosmetics'
 
 /**
- * Master Miniature Pipeline Specification (Amendment 3):
- * - Master Format: Procedural 3D triangle meshes (`miniatureMesh.ts`)
- * - Camera: 28° elevated front-three-quarter pitch, -12° yaw orthographic projection
- * - Lighting: Upper-left key light + warm bounce fill + rim highlight + base AO
+ * Master Miniature Pipeline Specification:
+ * - Primary Runtime Source: Offline Blender Cycles sprite atlases (`miniatureAtlas.ts`, 1600×320 RGBA, 320px cells)
+ * - Fallback Format: Procedural 3D triangle meshes (`miniatureMesh.ts`) rendered via identical 28°/-12° camera
  * - Sprite Dimensions: Bucketed physical pixel dimensions {64, 96, 128, 160} px
- * - Cache Limits: Bounded LRU cache (160 entries max, 16 MiB RGBA memory cap)
- * - Fallback: Pure TypeScript SVG projection when Canvas2D is unavailable
+ * - Cache Limits: Bounded LRU cache (160 entries max, 16 MiB RGBA memory cap) + max 4 concurrent atlases
  */
 
 export const MINIATURE_CAMERA = {
@@ -300,11 +304,50 @@ export function buildMiniatureCacheKey(params: {
   return `${params.pieceSet}:${params.type}:${params.controllerColor}:${params.originColor}:${params.isDormant ? 1 : 0}:${params.bucketPx}`
 }
 
+export type MiniatureSpriteSource = 'atlas' | 'procedural'
+
 interface CacheEntry {
   key: string
   canvas: HTMLCanvasElement
   dataUrl: string | null
   bytes: number
+  source: MiniatureSpriteSource
+}
+
+export interface SpriteCacheStats {
+  entryCount: number
+  totalRgbaBytes: number
+  atlasSliceCount: number
+  atlasSliceBytes: number
+  proceduralCount: number
+  proceduralBytes: number
+  dataUrlCount: number
+  maxEntries: number
+  maxBytes: number
+}
+
+export interface KonvaStageMemorySnapshot {
+  id: string
+  layerCount: number
+  backingStoreBytes: number
+  cachedNodeBytes: number
+}
+
+export interface MiniatureMemoryReport {
+  timestampMs: number
+  atlases: AtlasMemoryStats
+  sprites: SpriteCacheStats
+  konva: {
+    stageCount: number
+    layerCount: number
+    backingStoreBytes: number
+    cachedNodeBytes: number
+    stages: KonvaStageMemorySnapshot[]
+  }
+  totals: {
+    decodedCpuBytes: number
+    estimatedGpuBytesWithMipmaps: number
+  }
 }
 
 class MiniatureSpriteCache {
@@ -320,15 +363,17 @@ class MiniatureSpriteCache {
     return found
   }
 
-  set(key: string, canvas: HTMLCanvasElement): CacheEntry {
+  set(key: string, canvas: HTMLCanvasElement, source: MiniatureSpriteSource): CacheEntry {
     const bytes = canvas.width * canvas.height * 4
     const existing = this.entries.get(key)
     if (existing) {
       this.totalBytes -= existing.bytes
+      existing.canvas.width = 0
+      existing.canvas.height = 0
       this.entries.delete(key)
     }
 
-    const entry: CacheEntry = { key, canvas, dataUrl: null, bytes }
+    const entry: CacheEntry = { key, canvas, dataUrl: null, bytes, source }
     this.entries.set(key, entry)
     this.totalBytes += bytes
 
@@ -339,7 +384,11 @@ class MiniatureSpriteCache {
       const oldestKey = this.entries.keys().next().value
       if (!oldestKey || oldestKey === key) break
       const oldest = this.entries.get(oldestKey)
-      if (oldest) this.totalBytes -= oldest.bytes
+      if (oldest) {
+        this.totalBytes -= oldest.bytes
+        oldest.canvas.width = 0
+        oldest.canvas.height = 0
+      }
       this.entries.delete(oldestKey)
     }
 
@@ -347,14 +396,42 @@ class MiniatureSpriteCache {
   }
 
   clear(): void {
+    for (const entry of this.entries.values()) {
+      entry.canvas.width = 0
+      entry.canvas.height = 0
+    }
     this.entries.clear()
     this.totalBytes = 0
   }
 
-  stats(): { entryCount: number; totalRgbaBytes: number; maxEntries: number; maxBytes: number } {
+  stats(): SpriteCacheStats {
+    let atlasSliceCount = 0
+    let atlasSliceBytes = 0
+    let proceduralCount = 0
+    let proceduralBytes = 0
+    let dataUrlCount = 0
+
+    for (const entry of this.entries.values()) {
+      if (entry.source === 'atlas') {
+        atlasSliceCount += 1
+        atlasSliceBytes += entry.bytes
+      } else {
+        proceduralCount += 1
+        proceduralBytes += entry.bytes
+      }
+      if (entry.dataUrl) {
+        dataUrlCount += 1
+      }
+    }
+
     return {
       entryCount: this.entries.size,
       totalRgbaBytes: this.totalBytes,
+      atlasSliceCount,
+      atlasSliceBytes,
+      proceduralCount,
+      proceduralBytes,
+      dataUrlCount,
       maxEntries: MINIATURE_CACHE_LIMITS.maxEntries,
       maxBytes: MINIATURE_CACHE_LIMITS.maxBytes,
     }
@@ -362,8 +439,17 @@ class MiniatureSpriteCache {
 }
 
 const SPRITE_CACHE = new MiniatureSpriteCache()
+const KONVA_MEMORY_REGISTRY = new Map<string, KonvaStageMemorySnapshot>()
 
-export function getMiniatureCacheStats() {
+export function registerKonvaMemorySnapshot(snapshot: KonvaStageMemorySnapshot): void {
+  KONVA_MEMORY_REGISTRY.set(snapshot.id, snapshot)
+}
+
+export function unregisterKonvaMemorySnapshot(id: string): void {
+  KONVA_MEMORY_REGISTRY.delete(id)
+}
+
+export function getMiniatureCacheStats(): SpriteCacheStats {
   return SPRITE_CACHE.stats()
 }
 
@@ -371,7 +457,65 @@ export function clearMiniatureSpriteCache(): void {
   SPRITE_CACHE.clear()
 }
 
-export function renderMiniatureCanvas(params: {
+export function clearAllMiniatureCaches(): void {
+  SPRITE_CACHE.clear()
+  miniatureAtlas.clear()
+}
+
+export function getMiniatureMemoryReport(): MiniatureMemoryReport {
+  const atlases = miniatureAtlas.getStats()
+  const sprites = SPRITE_CACHE.stats()
+  const stages = Array.from(KONVA_MEMORY_REGISTRY.values())
+  let layerCount = 0
+  let backingStoreBytes = 0
+  let cachedNodeBytes = 0
+
+  for (const st of stages) {
+    layerCount += st.layerCount
+    backingStoreBytes += st.backingStoreBytes
+    cachedNodeBytes += st.cachedNodeBytes
+  }
+
+  const konvaTotalBytes = backingStoreBytes + cachedNodeBytes
+  return {
+    timestampMs: Date.now(),
+    atlases,
+    sprites,
+    konva: {
+      stageCount: stages.length,
+      layerCount,
+      backingStoreBytes,
+      cachedNodeBytes,
+      stages,
+    },
+    totals: {
+      decodedCpuBytes: atlases.decodedBytes + sprites.totalRgbaBytes + konvaTotalBytes,
+      estimatedGpuBytesWithMipmaps:
+        atlases.gpuBytesWithMipmaps + sprites.totalRgbaBytes + konvaTotalBytes,
+    },
+  }
+}
+
+if (typeof window !== 'undefined') {
+  try {
+    Object.defineProperty(window, '__PASA_MEMORY__', {
+      configurable: true,
+      get: () => getMiniatureMemoryReport(),
+    })
+  } catch {
+    // Ignore read-only environments
+  }
+}
+
+export function resolveReadyAtlasSprite(params: {
+  pieceSet: PieceSetId
+  type: PieceType
+  controllerColor: PlayerColor
+}): ReadyAtlasSprite | null {
+  return miniatureAtlas.getReadySprite(params.pieceSet, params.controllerColor, params.type)
+}
+
+function renderProceduralCanvas(params: {
   pieceSet: PieceSetId
   type: PieceType
   controllerColor: PlayerColor
@@ -380,10 +524,6 @@ export function renderMiniatureCanvas(params: {
   bucketPx: SpriteBucketPx
 }): HTMLCanvasElement | null {
   if (typeof document === 'undefined') return null
-  const key = buildMiniatureCacheKey(params)
-  const hit = SPRITE_CACHE.get(key)
-  if (hit) return hit.canvas
-
   const canvas = document.createElement('canvas')
   canvas.width = params.bucketPx
   canvas.height = params.bucketPx
@@ -467,8 +607,79 @@ export function renderMiniatureCanvas(params: {
     ctx.restore()
   }
 
-  SPRITE_CACHE.set(key, canvas)
   return canvas
+}
+
+export function renderMiniatureCanvas(params: {
+  pieceSet: PieceSetId
+  type: PieceType
+  controllerColor: PlayerColor
+  originColor: PlayerColor
+  isDormant?: boolean
+  bucketPx: SpriteBucketPx
+  forceProcedural?: boolean
+}): HTMLCanvasElement | null {
+  if (typeof document === 'undefined') return null
+  const key = buildMiniatureCacheKey(params)
+  const atlasSprite = params.forceProcedural ? null : resolveReadyAtlasSprite(params)
+  const hit = SPRITE_CACHE.get(key)
+
+  if (hit) {
+    // Return cached atlas slice immediately, or cached procedural if atlas isn't ready / forced
+    if (hit.source === 'atlas' || !atlasSprite || params.forceProcedural) {
+      return hit.canvas
+    }
+  }
+
+  if (atlasSprite) {
+    const sliced = sliceAtlasCellToCanvas({
+      sprite: atlasSprite,
+      bucketPx: params.bucketPx,
+      controllerColor: params.controllerColor,
+      originColor: params.originColor,
+      isDormant: params.isDormant,
+    })
+    if (sliced) {
+      SPRITE_CACHE.set(key, sliced, 'atlas')
+      return sliced
+    }
+  }
+
+  const proceduralCanvas = renderProceduralCanvas(params)
+  if (!proceduralCanvas) return null
+  SPRITE_CACHE.set(key, proceduralCanvas, 'procedural')
+  return proceduralCanvas
+}
+
+export function getMiniatureDataUrlWithSource(params: {
+  pieceSet: PieceSetId
+  type: PieceType
+  controllerColor: PlayerColor
+  originColor: PlayerColor
+  isDormant?: boolean
+  bucketPx?: SpriteBucketPx
+  forceProcedural?: boolean
+}): { dataUrl: string | null; source: MiniatureSpriteSource } {
+  const bucketPx = params.bucketPx ?? 96
+  const key = buildMiniatureCacheKey({ ...params, bucketPx })
+  const atlasSprite = params.forceProcedural ? null : resolveReadyAtlasSprite(params)
+  const hit = SPRITE_CACHE.get(key)
+
+  if (hit?.dataUrl) {
+    if (hit.source === 'atlas' || !atlasSprite || params.forceProcedural) {
+      return { dataUrl: hit.dataUrl, source: hit.source }
+    }
+  }
+
+  const canvas = renderMiniatureCanvas({ ...params, bucketPx })
+  if (!canvas) return { dataUrl: null, source: 'procedural' }
+  const entry = SPRITE_CACHE.get(key)
+  if (entry?.dataUrl) {
+    return { dataUrl: entry.dataUrl, source: entry.source }
+  }
+  const url = canvas.toDataURL('image/png')
+  if (entry) entry.dataUrl = url
+  return { dataUrl: url, source: entry?.source ?? 'procedural' }
 }
 
 export function getMiniatureDataUrl(params: {
@@ -478,16 +689,8 @@ export function getMiniatureDataUrl(params: {
   originColor: PlayerColor
   isDormant?: boolean
   bucketPx?: SpriteBucketPx
+  forceProcedural?: boolean
 }): string | null {
-  const bucketPx = params.bucketPx ?? 96
-  const key = buildMiniatureCacheKey({ ...params, bucketPx })
-  const hit = SPRITE_CACHE.get(key)
-  if (hit?.dataUrl) return hit.dataUrl
-
-  const canvas = renderMiniatureCanvas({ ...params, bucketPx })
-  if (!canvas) return null
-  const entry = SPRITE_CACHE.get(key)
-  const url = canvas.toDataURL('image/png')
-  if (entry) entry.dataUrl = url
-  return url
+  return getMiniatureDataUrlWithSource(params).dataUrl
 }
+

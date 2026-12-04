@@ -1,7 +1,12 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { PieceType, PlayerColor } from '@pasa/engine'
 import type { PieceSetId } from '../utils/cosmetics'
-import { getMiniatureDataUrl, projectMiniatureTriangles, type SpriteBucketPx } from '../utils/miniatureRenderer'
+import {
+  getMiniatureDataUrlWithSource,
+  projectMiniatureTriangles,
+  type SpriteBucketPx,
+} from '../utils/miniatureRenderer'
+import { useMiniatureAtlasSprite } from '../utils/useMiniatureAtlas'
 
 interface MiniaturePreviewProps {
   type: PieceType
@@ -11,15 +16,15 @@ interface MiniaturePreviewProps {
   isDormant?: boolean
   size?: number
   bucketPx?: SpriteBucketPx
+  preferAtlas?: 'always' | 'if-cached' | 'never'
   className?: string
   alt?: string
 }
 
 /**
- * Shared DOM miniature preview rendered through the exact same 3D mesh,
- * 28-degree camera, lighting, material finish, and ownership/origin pipeline
- * as the live Konva board. Falls back cleanly to inline SVG 3D projection when
- * HTML5 Canvas2D is unavailable.
+ * Shared DOM miniature preview backed by the Blender sprite atlas when available
+ * and falling back cleanly to the procedural 3D triangle mesh Canvas2D / SVG
+ * pipeline on load, missing assets, or headless renderers.
  */
 export default function MiniaturePreview({
   type,
@@ -29,21 +34,47 @@ export default function MiniaturePreview({
   isDormant = false,
   size = 48,
   bucketPx = 96,
+  preferAtlas = 'always',
   className = '',
   alt,
 }: MiniaturePreviewProps) {
-  const dataUrl = useMemo(
-    () =>
-      getMiniatureDataUrl({
-        pieceSet,
-        type,
-        controllerColor,
-        originColor,
-        isDormant,
-        bucketPx,
-      }),
-    [bucketPx, controllerColor, isDormant, originColor, pieceSet, type],
-  )
+  const [imgFailed, setImgFailed] = useState(false)
+
+  const atlasSprite = useMiniatureAtlasSprite({
+    pieceSet,
+    controllerColor,
+    type,
+    mode: preferAtlas,
+  })
+
+  useEffect(() => {
+    setImgFailed(false)
+  }, [atlasSprite, bucketPx, controllerColor, isDormant, originColor, pieceSet, type])
+
+  const { dataUrl, source } = useMemo(() => {
+    if (imgFailed) {
+      return { dataUrl: null, source: 'procedural' as const }
+    }
+    return getMiniatureDataUrlWithSource({
+      pieceSet,
+      type,
+      controllerColor,
+      originColor,
+      isDormant,
+      bucketPx,
+      forceProcedural: preferAtlas === 'never',
+    })
+  }, [
+    atlasSprite,
+    bucketPx,
+    controllerColor,
+    imgFailed,
+    isDormant,
+    originColor,
+    pieceSet,
+    preferAtlas,
+    type,
+  ])
 
   const fallbackTriangles = useMemo(() => {
     if (dataUrl) return null
@@ -63,7 +94,10 @@ export default function MiniaturePreview({
         width={size}
         height={size}
         alt={alt ?? `${controllerColor} ${type}`}
+        data-miniature-source={source}
+        data-piece-set={pieceSet}
         draggable={false}
+        onError={() => setImgFailed(true)}
         className={`select-none object-contain ${className}`}
       />
     )
@@ -75,6 +109,8 @@ export default function MiniaturePreview({
       width={size}
       height={size}
       aria-label={alt ?? `${controllerColor} ${type}`}
+      data-miniature-source="procedural"
+      data-piece-set={pieceSet}
       className={`select-none ${className}`}
     >
       {fallbackTriangles?.projected.map((t, idx) => (

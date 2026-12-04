@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { Circle, Group, Layer, Path, Rect, Stage } from 'react-konva'
 import Konva from 'konva'
 import {
@@ -11,6 +11,10 @@ import {
 import { PLAYER_COLORS, STICK_SKIN_PALETTES, type StickSkinId } from '../utils/cosmetics'
 import { SCULPTED_TRADITIONAL_SET } from '../utils/pieceArt'
 import { playDieResultSound, playPashakaClack } from '../utils/sound'
+import {
+  registerKonvaMemorySnapshot,
+  unregisterKonvaMemorySnapshot,
+} from '../utils/miniatureRenderer'
 import GameButton from './game-ui/GameButton'
 import SabhaTurnBanner from './SabhaTurnBanner'
 
@@ -73,8 +77,10 @@ export default function PashakaStick({
   turnTimeRatio = 1,
   onRequestRoll,
 }: PashakaStickProps) {
+  const stickId = useId()
   const [animating, setAnimating] = useState(false)
   const [displayFace, setDisplayFace] = useState<DieFace>(currentRoll ?? 2)
+  const stageRef = useRef<Konva.Stage | null>(null)
   const stickGroupRef = useRef<Konva.Group | null>(null)
   const prevRollRef = useRef<DieFace | null>(currentRoll)
 
@@ -123,6 +129,33 @@ export default function PashakaStick({
     }
   }, [currentRoll, ruleEngine])
 
+  useLayoutEffect(() => {
+    if (ruleEngine !== 'classic_dice') {
+      unregisterKonvaMemorySnapshot(`pashaka:${stickId}`)
+      return
+    }
+    const stage = stageRef.current
+    if (!stage) return
+    const layers = stage.getLayers()
+    let backingStoreBytes = 0
+    for (const layer of layers) {
+      const c = layer.getCanvas()._canvas
+      if (c) backingStoreBytes += c.width * c.height * 4
+    }
+    registerKonvaMemorySnapshot({
+      id: `pashaka:${stickId}`,
+      layerCount: layers.length,
+      backingStoreBytes,
+      cachedNodeBytes: 0,
+    })
+  }, [ruleEngine, stickId])
+
+  useEffect(() => {
+    return () => {
+      unregisterKonvaMemorySnapshot(`pashaka:${stickId}`)
+    }
+  }, [stickId])
+
   if (ruleEngine === 'sabha_diceless') {
     return (
       <SabhaTurnBanner
@@ -161,7 +194,7 @@ export default function PashakaStick({
           if (canClickRoll) onRequestRoll()
         }}
       >
-        <Stage width={stageWidth} height={stageHeight}>
+        <Stage ref={stageRef} width={stageWidth} height={stageHeight}>
           <Layer>
             {/* Tray contact shadow */}
             <Rect

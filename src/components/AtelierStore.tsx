@@ -107,7 +107,15 @@ async function loadRazorpayScript(): Promise<boolean> {
   })
 }
 
-function CardSpecimen({ item }: { item: CatalogItem }) {
+function CardSpecimen({
+  item,
+  isPreviewed = false,
+  activePieceSet = 'traditional_carved',
+}: {
+  item: CatalogItem
+  isPreviewed?: boolean
+  activePieceSet?: PieceSetId
+}) {
   if (item.category === 'board_theme') {
     const pal = BOARD_THEME_PALETTES[item.id as BoardThemeId] ?? BOARD_THEME_PALETTES.classic_sandstone
     return (
@@ -167,6 +175,7 @@ function CardSpecimen({ item }: { item: CatalogItem }) {
     const pieceSetId = item.id as PieceSetId
     const seats = ['red', 'blue', 'yellow', 'green'] as const
     const types = ['raja', 'gaja', 'ashva', 'nauka'] as const
+    const mode = isPreviewed ? 'always' : 'if-cached'
     return (
       <div className="flex h-32 items-center justify-center gap-2 rounded-xl border-2 border-[#3E332A] bg-[#16120F] px-3">
         {types.map((t, idx) => (
@@ -176,6 +185,7 @@ function CardSpecimen({ item }: { item: CatalogItem }) {
             controllerColor={seats[idx]}
             originColor={seats[idx]}
             pieceSet={pieceSetId}
+            preferAtlas={mode}
             size={54}
             bucketPx={96}
           />
@@ -212,6 +222,8 @@ function CardSpecimen({ item }: { item: CatalogItem }) {
             <MiniaturePreview
               type="nauka"
               controllerColor={isWave ? 'green' : 'yellow'}
+              pieceSet={activePieceSet}
+              preferAtlas="if-cached"
               size={40}
               bucketPx={64}
             />
@@ -839,7 +851,11 @@ export default function AtelierStore({ embeddedDrawer = false }: AtelierStorePro
                   className="block w-full text-left focus:outline-none"
                   aria-label={`Preview ${item.name}`}
                 >
-                  <CardSpecimen item={item} />
+                  <CardSpecimen
+                    item={item}
+                    isPreviewed={previewLoadout.pieceSet === item.id || isPreviewed}
+                    activePieceSet={previewLoadout.pieceSet}
+                  />
                 </button>
 
                 <div className="space-y-1">
