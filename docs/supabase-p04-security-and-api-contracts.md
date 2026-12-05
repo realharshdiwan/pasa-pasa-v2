@@ -54,26 +54,33 @@ behavioral checks passed. It was **not** applied to the remote project.
 
 | Item | Observed State |
 | :--- | :--- |
-| Supabase MCP project URL | `https://igfxjwhcbgnqusygehbc.supabase.co` |
-| Project status | **INACTIVE** (`project_not_active`) |
-| Database access | Rejected: `Database is possibly not accessible at the moment` |
-| Health/security/performance advisors | `unavailable` because the project is INACTIVE |
+| Supabase project ref | `cgwjoywdhjzgobawrrdx` |
+| Supabase project URL | `https://cgwjoywdhjzgobawrrdx.supabase.co` |
+| Project status | **ACTIVE_HEALTHY** |
+| PostgreSQL version | 17.12 |
+| Applied migrations | **none** (`supabase_migrations.schema_migrations` does not exist) |
+| Public tables | **none** |
+| `auth.users` rows | **0** |
+| Installed extensions | `pgcrypto 1.3`, `uuid-ossp 1.1`, `supabase_vault 0.3.2`, `pg_stat_statements 1.11` |
+| Health/security/performance advisors | **available, no lints** |
 | Edge functions | none |
 | Development branches | none |
 | Notebooks | none |
 | Supabase CLI | 3.5.0 installed |
 | CLI authentication | not logged in (`AccessTokenRequiredError`) |
 | `supabase/config.toml` | absent |
-| Local `.env` | absent before this task; created as an empty skeleton |
+| Local `.env` | created as a skeleton; project URL pre-filled, keys blank |
 | Local Postgres/Docker | not installed (P-02 finding) |
 
-**Blocker:** the `pasa-dev` project must be restored to `ACTIVE_HEALTHY` in the
-Supabase dashboard before remote schema history can be inspected or migration
-004 can be reviewed against live state.
+**Critical finding:** the connected project is a **fresh, empty `pasa-dev`**. It
+has no migration history and no `public` tables, so migrations `001`–`003` have
+**not** been applied remotely. The earlier assumption that the remote already
+held `001`–`003` is void. The full chain `001 → 004` must be applied to this
+project (ideally after a dry run on a Supabase development branch).
 
-**Ref confirmation needed:** the MCP is bound to ref `igfxjwhcbgnqusygehbc`.
-The owner must confirm this is the new `pasa-dev` project. If it is an older
-project, update the MCP configuration and link the CLI to the correct ref.
+The previous MCP binding pointed at the wrong ref (`igfxjwhcbgnqusygehbc`, which
+was `INACTIVE`). It has been re-pointed to `cgwjoywdhjzgobawrrdx` and
+re-authenticated.
 
 ---
 
@@ -702,7 +709,7 @@ not part of this draft.
 
 ### 9.1 Preflight (after the project is restored)
 
-Read-only remote inspection:
+Read-only remote inspection (results for the fresh `pasa-dev` project):
 
 ```sql
 -- Applied migration history
@@ -736,12 +743,27 @@ group by lower(wallet_address)
 having count(*) > 1;
 ```
 
-Also verify there is no schema drift between the remote project and local
-migrations 001–003. If drift exists, reconcile it before 004.
+**Observed (2026-12-05):** no `supabase_migrations.schema_migrations` table, no
+`public` tables, no policies, no grants, and `auth.users` is empty. There is no
+drift because there is no schema yet; the whole chain `001 → 004` is the first
+apply.
 
-### 9.2 Staging first
+### 9.2 Apply order on the fresh project
 
-1. Apply 004 to a Supabase development branch or a disposable staging database.
+Because the project is empty, apply in strict order:
+
+1. `001_competitive_schema.sql` — base tables, triggers, RLS, seed ratings.
+2. `002_atelier_seed.sql` — bundle-aware `equip_cosmetic` + catalog seed.
+3. `003_tournament_claims.sql` — oracle signature, winners, claimed slots.
+4. `004_account_security_and_match_persistence.sql` — P-04 additions.
+
+Each step should be applied as a recorded migration, then verified before the
+next. Prefer a Supabase development branch first if branch cost is acceptable;
+otherwise the empty `pasa-dev` is itself a safe first-apply target.
+
+### 9.3 Staging first
+
+1. Apply the chain to a Supabase development branch or a disposable staging database.
 2. Run `supabase db lint` (or `forge`-equivalent SQL linting) and the Supabase
    security/performance advisors.
 3. Run RPC smoke tests: profile update, wallet nonce/bind/replay, match
@@ -791,7 +813,7 @@ tables first if any real data exists.
 | Guest receipt claim reassigns history | **PASS** |
 | Guest receipt replay is idempotent | **PASS** |
 | Remote migration applied | **NO — intentionally not applied** |
-| Remote schema inspected | **BLOCKED — project is INACTIVE** |
+| Remote schema inspected | **YES — project active and empty (no migrations/tables/users)** |
 
 The PGlite harness lives outside the repository and is not a substitute for a
 real Supabase staging apply.
@@ -823,13 +845,17 @@ passes 20/20.
 
 ## 11. Blockers & Owner Decisions Needed
 
-1. **Restore `pasa-dev`.** The project is `INACTIVE`; database and advisor calls
-   are unavailable. Restore it in the Supabase dashboard.
-2. **Confirm the project ref.** Is `igfxjwhcbgnqusygehbc` the new `pasa-dev`? If
-   not, update the MCP configuration and link the CLI to the correct ref.
-3. **Fill `.env` directly.** Enter `VITE_SUPABASE_URL`,
-   `VITE_SUPABASE_ANON_KEY`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and
-   `GUEST_RECEIPT_SECRET` in the local `.env`. Do not paste secrets in chat.
+1. **`pasa-dev` is empty.** The connected project `cgwjoywdhjzgobawrrdx` is
+   active but has no migration history and no tables. Migrations `001`–`003`
+   have never been applied there. The full chain `001 → 004` must be applied in
+   order. Do not assume any prior schema exists.
+2. **Project ref confirmed.** The MCP is now bound to `cgwjoywdhjzgobawrrdx`
+   (`https://cgwjoywdhjzgobawrrdx.supabase.co`) and re-authenticated.
+3. **Fill `.env` directly.** `VITE_SUPABASE_URL` and `SUPABASE_URL` are
+   pre-filled with the project URL (not secret). Paste
+   `VITE_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and a generated
+   `GUEST_RECEIPT_SECRET` (`openssl rand -hex 32`) directly into `.env`. Do not
+   paste secrets in chat.
 4. **Remote schema history.** Once the project is active, run the preflight SQL
    in §9.1 (or let the agent run read-only MCP queries) before approving 004.
 5. **Guest Elo policy.** Proposed: claiming attaches history only and does not
@@ -857,11 +883,13 @@ passes 20/20.
 
 ## 12. Next Action
 
-1. Owner restores `pasa-dev` and fills `.env`.
-2. Agent verifies the remote schema history and reconciles drift.
-3. Owner reviews this document and migration 004.
-4. Apply 004 to a Supabase development branch, run the smoke tests and advisors.
-5. On approval, apply 004 to `pasa-dev`, then implement the server-side JWT/WS
-   auth, `complete_match` wiring, guest receipt endpoints, and profile/match
-   history APIs.
+1. Owner reviews this document and migration `004`, and confirms the three
+   decisions in §11.
+2. Owner fills the remaining `.env` keys (`VITE_SUPABASE_ANON_KEY`,
+   `SUPABASE_SERVICE_ROLE_KEY`, `GUEST_RECEIPT_SECRET`).
+3. Owner approves the first apply to the empty `pasa-dev` project.
+4. Apply the chain `001 → 004` in order (optionally on a development branch
+   first), running advisors and the RPC smoke tests after each step.
+5. Then implement the server-side JWT/WS auth, `complete_match` wiring, guest
+   receipt endpoints, and profile/match-history APIs.
 6. P-05 and P-06 consume the contracts in §8.

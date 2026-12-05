@@ -90,11 +90,15 @@ Additional repository checks re-run on the branch:
 
 **Not performed (intentionally):**
 
-- Remote schema inspection — **blocked**, project `igfxjwhcbgnqusygehbc` is
-  `INACTIVE`.
 - Remote migration apply — **not applied** pending owner review.
-- Live Supabase Auth / WS / RPC integration — pending project restore.
+- Live Supabase Auth / WS / RPC integration — pending apply.
 - Frontend account/history implementation — out of P-04 scope (P-05/P-06).
+
+**Remote schema inspection:** performed after the MCP was re-bound to
+`cgwjoywdhjzgobawrrdx`. The project is **active and empty** (PostgreSQL 17.12,
+no migration history, no `public` tables, no `auth.users`). Migrations
+`001`–`003` were never applied there, so the full `001 → 004` chain is the first
+apply. Advisors report no lints.
 
 The PGlite harness lives outside the repository
 (`.../opencode/sqlcheck/`) and does not replace a real Supabase staging apply.
@@ -105,13 +109,14 @@ The PGlite harness lives outside the repository
 
 ### Blockers (owner action)
 
-1. **Restore `pasa-dev`** to `ACTIVE_HEALTHY`; DB and advisor calls currently
-   fail with `Database is possibly not accessible at the moment`.
-2. **Confirm project ref** `igfxjwhcbgnqusygehbc` is the new `pasa-dev` project.
-   If not, update the Supabase MCP binding and link the CLI to the correct ref.
-3. **Fill local `.env`** directly (never in chat): `VITE_SUPABASE_URL`,
-   `VITE_SUPABASE_ANON_KEY`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`,
-   `GUEST_RECEIPT_SECRET` (generate: `openssl rand -hex 32`).
+1. **`pasa-dev` is a fresh, empty project.** Apply the full chain `001 → 004` in
+   order; no prior schema exists.
+2. **Confirm the project ref.** MCP is now bound to `cgwjoywdhjzgobawrrdx`
+   (`https://cgwjoywdhjzgobawrrdx.supabase.co`) and re-authenticated.
+3. **Fill local `.env`** directly (never in chat): paste
+   `VITE_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and
+   `GUEST_RECEIPT_SECRET` (generate: `openssl rand -hex 32`). The project URLs
+   are pre-filled (not secret).
 
 ### Decisions requested
 
@@ -157,6 +162,7 @@ The PGlite harness lives outside the repository
 
 ## Next Action
 
-Owner restores `pasa-dev`, confirms the project ref, and fills `.env`. Then the
-agent runs the read-only remote preflight, reconciles drift, and applies `004`
-to a Supabase development branch for review before `pasa-dev`.
+Owner reviews this handoff and the design doc, fills the remaining `.env` keys,
+and approves the first apply. The agent then applies `001 → 004` in order to the
+empty `pasa-dev` project (optionally starting on a development branch) and
+verifies each step with advisors + RPC smoke tests.
