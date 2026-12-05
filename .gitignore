@@ -9,6 +9,9 @@ coverage/
 .aistudio/
 .playwright-cli/
 
+# Supabase CLI local state
+supabase/.temp/
+
 # Foundry generated artifacts (contain absolute local paths)
 contracts/out/
 contracts/cache/
