@@ -796,6 +796,29 @@ tables first if any real data exists.
 The PGlite harness lives outside the repository and is not a substitute for a
 real Supabase staging apply.
 
+### Postgres best-practice review
+
+The draft was re-audited against Supabase's Postgres/RLS guidance after loading
+the `supabase-postgres-best-practices` and `supabase` skills:
+
+- `auth.uid()` in per-row RLS predicates is wrapped as `(select auth.uid())` to
+  use a single initplan evaluation instead of one call per row.
+- Policies target roles with `TO authenticated` / `TO anon` (no deprecated
+  `auth.role()` checks).
+- Every `SECURITY DEFINER` function has an explicit `search_path`, is revoked
+  from `PUBLIC`, and is granted only to the intended role. The two
+  user-callable RPCs (`update_profile`, `issue_wallet_nonce`) assert
+  `auth.uid()`; the rest are `service_role`-only.
+- No views are introduced, so the `security_invoker` view trap does not apply.
+- New tables have explicit `GRANT`s (Data API exposure is not assumed) and RLS
+  is enabled on every new table; tables with no client policy deny by default.
+- Indexes cover the new access paths: `match_participants(match_id)`,
+  `(user_id, created_at desc)` partial, `(guest_id)` partial, and the unique
+  `(match_id, user_id)` guard.
+
+Re-running the full PGlite chain and behavioral suite after these edits still
+passes 20/20.
+
 ---
 
 ## 11. Blockers & Owner Decisions Needed

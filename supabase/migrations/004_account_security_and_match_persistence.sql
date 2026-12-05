@@ -289,7 +289,7 @@ drop policy if exists "Owner read preferences" on public.user_preferences;
 create policy "Owner read preferences"
   on public.user_preferences for select
   to authenticated
-  using (auth.uid() = user_id);
+  using ((select auth.uid()) = user_id);
 
 -- Participants are readable when the parent match is publicly visible, or
 -- when the row belongs to the current account (covers live ranked FFA seats).
@@ -298,7 +298,7 @@ create policy "Read participants of visible matches"
   on public.match_participants for select
   to anon, authenticated
   using (
-    user_id = auth.uid()
+    user_id = (select auth.uid())
     or exists (
       select 1
       from public.matches m
