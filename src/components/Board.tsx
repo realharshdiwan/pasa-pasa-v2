@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Circle, Group, Layer, Line, Rect, Ring, Shape, Stage, Text } from 'react-konva'
 import Konva from 'konva'
 import {
@@ -34,6 +34,10 @@ import {
   type RotationSteps,
 } from '../utils/boardRotation'
 import { ParticlePool, prefersReducedMotion } from '../utils/particlePool'
+import {
+  registerKonvaMemorySnapshot,
+  unregisterKonvaMemorySnapshot,
+} from '../utils/miniatureRenderer'
 import type { SeatParticipant } from '../../workers/game-server/src/roomCore'
 import { PieceToken } from './PieceToken'
 import {
@@ -80,9 +84,11 @@ export default function Board({
   onSelectSquare,
   onCommitMove,
 }: BoardProps) {
+  const boardInstanceId = useId()
   const containerRef = useRef<HTMLDivElement | null>(null)
   const stageRef = useRef<Konva.Stage | null>(null)
   const plinthLayerRef = useRef<Konva.Layer | null>(null)
+  const miniatureLayerRef = useRef<Konva.Layer | null>(null)
   const fxLayerRef = useRef<Konva.Layer | null>(null)
   const vrihRingRef = useRef<Konva.Ring | null>(null)
   const secondaryRingRef = useRef<Konva.Ring | null>(null)
@@ -124,14 +130,73 @@ export default function Board({
   const lastMove = gameState.moves[gameState.moves.length - 1] ?? null
 
   // Layer 1: Cache carved surround plinth & corner bastions on dimension/theme/orientation change
+  // Layer 3: Configure high-quality downscaling + report Konva backing-store memory
   useLayoutEffect(() => {
-    const layer = plinthLayerRef.current
-    if (!layer) return
-    layer.clearCache()
-    layer.cache({
-      pixelRatio: typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 2) : 2,
-    })
-  }, [boardSize, boardTheme, rotationSteps])
+    const pixelRatio = typeof window !== 'undefined' ? Math.min(Math.max(1, window.devicePixelRatio || 1), 2) : 2
+    Konva.pixelRatio = pixelRatio
+
+    const plinthLayer = plinthLayerRef.current
+    if (plinthLayer) {
+      plinthLayer.clearCache()
+      plinthLayer.cache({ pixelRatio })
+    }
+
+    const minLayer = miniatureLayerRef.current
+    const minCtx = minLayer?.getCanvas()?.getContext() as
+      | (CanvasRenderingContext2D & { _context?: CanvasRenderingContext2D })
+      | undefined
+    const nativeCtx = minCtx?._context ?? minCtx
+    if (nativeCtx) {
+      nativeCtx.imageSmoothingEnabled = true
+      nativeCtx.imageSmoothingQuality = 'high'
+    }
+
+    const stage = stageRef.current
+    if (stage) {
+      const layers = stage.getLayers()
+      let backingStoreBytes = 0
+      let cachedNodeBytes = 0
+      for (const layer of layers) {
+        const layerCanvas = layer.getCanvas?.()?._canvas
+        if (layerCanvas) {
+          backingStoreBytes += layerCanvas.width * layerCanvas.height * 4
+        }
+        const nodeWithCache = layer as unknown as {
+          _getCanvasCache?: () => {
+            scene?: { _canvas?: HTMLCanvasElement }
+            filter?: { _canvas?: HTMLCanvasElement }
+            hit?: { _canvas?: HTMLCanvasElement }
+          } | null
+          _canvasCache?: {
+            scene?: { _canvas?: HTMLCanvasElement }
+            filter?: { _canvas?: HTMLCanvasElement }
+            hit?: { _canvas?: HTMLCanvasElement }
+          } | null
+        }
+        const canvasCache = nodeWithCache._getCanvasCache?.() ?? nodeWithCache._canvasCache
+        const cachedScene = canvasCache?.scene?._canvas
+        if (cachedScene) {
+          cachedNodeBytes += cachedScene.width * cachedScene.height * 4
+        }
+        const cachedHit = canvasCache?.hit?._canvas
+        if (cachedHit) {
+          cachedNodeBytes += cachedHit.width * cachedHit.height * 4
+        }
+      }
+      registerKonvaMemorySnapshot({
+        id: `board:${boardInstanceId}`,
+        layerCount: layers.length,
+        backingStoreBytes,
+        cachedNodeBytes,
+      })
+    }
+  }, [boardInstanceId, boardSize, boardTheme, pieceSet, rotationSteps])
+
+  useEffect(() => {
+    return () => {
+      unregisterKonvaMemorySnapshot(`board:${boardInstanceId}`)
+    }
+  }, [boardInstanceId])
 
   // Layer 4: Pooled particle animation loop (runs only while particles are active)
   const ensureParticleAnimation = useCallback(() => {
@@ -769,8 +834,8 @@ export default function Board({
             </Group>
           </Layer>
 
-          {/* LAYER 3 (Cached 3D Miniature Sprites, strictly listening=false) */}
-          <Layer listening={false}>
+          {/* LAYER 3 (3D Blender Sprite Atlases & Fallback Cache, strictly listening=false) */}
+          <Layer ref={miniatureLayerRef} listening={false}>
             <Group x={gridMargin} y={gridMargin} listening={false}>
               {pieces.map(({ piece, row, col, isMovable, isDimmed, isThreatened }) => {
                 const { displayRow, displayCol } = toDisplayCoords({ row, col }, rotationSteps)
